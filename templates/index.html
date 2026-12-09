@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f35">
+  <meta name="description" content="A gentle, friendly spinning wheel game.">
+  <title>Friendly Spin</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand-mark" aria-hidden="true">✿</div>
+      <div>
+        <h1>Friendly Spin</h1>
+        <p class="subtitle">Choose a colour or number, then enjoy a spin.</p>
+      </div>
+    </header>
+
+    <section class="panel choose-panel" aria-labelledby="choose-title">
+      <h2 id="choose-title">1. Choose your favourite</h2>
+      <div class="choice-row" role="group" aria-label="Choose a colour">
+        <button class="choice colour red" data-choice="red" aria-pressed="false"><span class="swatch"></span>Red</button>
+        <button class="choice colour black" data-choice="black" aria-pressed="false"><span class="swatch"></span>Black</button>
+        <button class="choice colour gold" data-choice="gold" aria-pressed="false"><span class="swatch"></span>Gold</button>
+      </div>
+      <div class="or-divider"><span>or choose a number</span></div>
+      <div class="number-grid" role="group" aria-label="Choose a number">
+        <button class="number-choice" data-choice="0" aria-pressed="false">0</button>
+        <button class="number-choice" data-choice="1" aria-pressed="false">1</button>
+        <button class="number-choice" data-choice="2" aria-pressed="false">2</button>
+        <button class="number-choice" data-choice="3" aria-pressed="false">3</button>
+        <button class="number-choice" data-choice="4" aria-pressed="false">4</button>
+        <button class="number-choice" data-choice="5" aria-pressed="false">5</button>
+      </div>
+      <p id="choice-message" class="choice-message" aria-live="polite">You can choose a colour or a number.</p>
+    </section>
+
+    <section class="wheel-panel" aria-label="Spinning wheel">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true"></div>
+        <canvas id="wheel" width="600" height="600" role="img" aria-label="A colourful six-section spinning wheel"></canvas>
+      </div>
+      <div class="spin-controls">
+        <button id="spin-button" class="spin-button" disabled>SPIN THE WHEEL</button>
+        <button id="again-button" class="again-button" hidden>Play again</button>
+      </div>
+      <p id="result" class="result" aria-live="polite">Ready when you are.</p>
+    </section>
+
+    <section class="panel prize-panel" aria-labelledby="prize-title">
+      <h2 id="prize-title">Your happy moments</h2>
+      <p class="prize-intro">Every spin is a chance to celebrate. There are no wrong choices.</p>
+      <div class="score-line">
+        <span>Happy stars</span>
+        <strong id="score">0</strong>
+      </div>
+      <div id="prize" class="prize" aria-live="polite">Your first surprise will appear here.</div>
+    </section>
+
+    <footer>
+      <p>A gentle game to enjoy together. Take your time.</p>
+      <button id="reset-button" class="text-button">Start a new game</button>
+    </footer>
+  </main>
+  <script src="/static/game.js"></script>
+</body>
+</html>
